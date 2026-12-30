@@ -199,16 +199,32 @@
     el.querySelectorAll(".lesson-pill[data-lesson]").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchLesson(btn.dataset.lesson);
-        const sidebar = document.getElementById("lesson-sidebar");
-        if (sidebar) sidebar.classList.remove("open");
+        closeMobileSidebar();
       });
     });
   }
 
+  function openMobileSidebar() {
+    document.getElementById("lesson-sidebar").classList.add("open");
+    document.getElementById("sidebar-backdrop").classList.add("open");
+  }
+
+  function closeMobileSidebar() {
+    document.getElementById("lesson-sidebar").classList.remove("open");
+    document.getElementById("sidebar-backdrop").classList.remove("open");
+  }
+
   const sidebarToggle = document.getElementById("sidebar-toggle");
-  if (sidebarToggle) {
-    sidebarToggle.addEventListener("click", () => {
-      document.getElementById("lesson-sidebar").classList.toggle("open");
+  if (sidebarToggle) sidebarToggle.addEventListener("click", openMobileSidebar);
+  const sidebarClose = document.getElementById("sidebar-close");
+  if (sidebarClose) sidebarClose.addEventListener("click", closeMobileSidebar);
+  const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+  if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+  const warnClose = document.getElementById("speech-warning-close");
+  if (warnClose) {
+    warnClose.addEventListener("click", () => {
+      document.getElementById("speech-warning").classList.add("hidden");
     });
   }
 
@@ -463,12 +479,14 @@
       document.getElementById("fc-meaning").textContent = "Chưa có từ nào cần ôn trong bài này.";
       document.getElementById("fc-meaning").classList.remove("hidden");
       document.getElementById("fc-example").classList.add("hidden");
+      document.querySelector(".flashcard-hint").classList.add("hidden");
       actionBtns.forEach((id) => (document.getElementById(id).disabled = true));
       renderVocabFilters();
       renderVocabGrid([]);
       return;
     }
 
+    document.querySelector(".flashcard-hint").classList.remove("hidden");
     actionBtns.forEach((id) => (document.getElementById(id).disabled = false));
     if (state.vocabIndex >= list.length) state.vocabIndex = 0;
     if (state.vocabIndex < 0) state.vocabIndex = list.length - 1;
@@ -540,6 +558,22 @@
     state.flipped = !state.flipped;
     renderFlashcard();
   });
+
+  // Touch swipe on flashcard for mobile
+  let touchStartX = 0;
+  const fcEl = document.getElementById("flashcard");
+  fcEl.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  fcEl.addEventListener("touchend", (e) => {
+    if (getFilteredVocab().length === 0) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 48) {
+      state.vocabIndex += dx < 0 ? 1 : -1;
+      state.flipped = false;
+      renderFlashcard();
+    }
+  }, { passive: true });
 
   document.getElementById("fc-prev").addEventListener("click", () => {
     if (getFilteredVocab().length === 0) return;

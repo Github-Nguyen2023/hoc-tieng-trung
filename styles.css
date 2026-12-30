@@ -26,6 +26,11 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, select, input {
+  touch-action: manipulation;
 }
 
 .hanzi-xl, .hanzi-lg, .hanzi-sm, .hanzi-inline {
@@ -298,10 +303,44 @@ h3 {
   display: none;
 }
 
+.sidebar-backdrop {
+  display: none;
+}
+
+.tab-icon, .tab-label-mobile {
+  display: none;
+}
+
 @media (max-width: 860px) {
+  .topbar {
+    position: static;
+  }
+
+  .topbar-inner {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+
+  .topbar .subtitle {
+    display: none;
+  }
+
+  .seal {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  h1 {
+    font-size: 1rem;
+  }
+
   .app-shell {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
+    padding-top: 14px;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 
   .mobile-only {
@@ -310,9 +349,25 @@ h3 {
     gap: 4px;
   }
 
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 50;
+  }
+
   .sidebar {
-    position: static;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(85vw, 310px);
+    max-height: 100vh;
+    border-radius: 0 16px 16px 0;
+    z-index: 60;
     display: none;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
   }
 
   .sidebar.open {
@@ -350,6 +405,57 @@ h3 {
   background: var(--primary-soft);
   color: var(--primary);
   border-color: #f3c8be;
+}
+
+@media (max-width: 860px) {
+  /* Bottom Navigation Bar on Mobile (placed after .tabs/.tab-btn so it takes precedence) */
+  .tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: none;
+    z-index: 40;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 18px rgba(30, 41, 59, 0.08);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 0.72rem;
+    border-radius: 10px;
+    white-space: nowrap;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .tab-icon {
+    display: block;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .tab-label-desktop {
+    display: none;
+  }
+
+  .tab-label-mobile {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
 }
 
 /* Layout */
@@ -425,7 +531,7 @@ h3 {
 
 .split-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 16px;
 }
 
@@ -440,10 +546,24 @@ h3 {
   background: var(--warn-soft);
   border: 1px solid #f4d7a1;
   color: #7c3a06;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-radius: 10px;
-  margin-bottom: 18px;
-  font-size: 0.88rem;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.warn-close {
+  border: none;
+  background: transparent;
+  color: #7c3a06;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  flex-shrink: 0;
 }
 
 /* Buttons & Chips */
@@ -849,7 +969,7 @@ h3 {
 
 .patterns-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 16px;
 }
 
@@ -907,6 +1027,85 @@ h3 {
   flex-direction: column;
   gap: 8px;
   margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .lesson-banner {
+    padding: 12px 14px;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .lesson-banner h2 {
+    font-size: 1.04rem;
+  }
+
+  .controls-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pill-btn, .progress-pill {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .flashcard-stage {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .flashcard {
+    order: -1;
+    flex-basis: 100%;
+    min-height: 235px;
+    padding: 16px;
+  }
+
+  .nav-arrow {
+    flex: 1;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1.35rem;
+  }
+
+  .hanzi-xl {
+    font-size: 2.8rem;
+  }
+
+  .flashcard-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .flashcard-actions .btn {
+    padding: 10px 8px;
+    font-size: 0.82rem;
+  }
+
+  .vocab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .fuxi-options {
+    grid-template-columns: 1fr;
+  }
+
+  .writer-controls .btn {
+    flex: 1 1 auto;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+  }
 }
 
 .quiz-opt {

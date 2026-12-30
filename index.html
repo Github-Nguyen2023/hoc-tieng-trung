@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giáo Trình Học Tiếng Trung — Sơ cấp 9 bài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <button id="sidebar-toggle" class="pill-btn mobile-only" type="button" aria-label="Mở danh sách bài học">☰ Bài học</button>
+        <span class="seal" aria-hidden="true">中</span>
+        <div>
+          <h1>Giáo Trình Học Tiếng Trung</h1>
+          <p class="subtitle">Sơ cấp giao tiếp • Pinyin, từ vựng, viết chữ &amp; luyện nghe</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="speed-toggle" class="pill-btn" type="button" title="Đổi tốc độ đọc">
+          🔊 Tốc độ: <strong id="speed-label">Thường (1.0x)</strong>
+        </button>
+        <div class="progress-pill" title="Số từ vựng đã thuộc">
+          Đã thuộc: <strong id="mastered-count">0</strong>/<span id="total-vocab-count">47</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="container tabs" aria-label="Các bước học">
+      <button class="tab-btn active" data-tab="pinyin" type="button">1. Pinyin &amp; Thanh điệu</button>
+      <button class="tab-btn" data-tab="vocab" type="button">2. Từ vựng (Flashcard)</button>
+      <button class="tab-btn" data-tab="writing" type="button">3. Tập viết chữ Hán</button>
+      <button class="tab-btn" data-tab="patterns" type="button">4. Mẫu câu &amp; Ghép câu</button>
+      <button class="tab-btn" data-tab="practice" type="button">5. Hội thoại &amp; Trắc nghiệm</button>
+    </nav>
+  </header>
+
+  <div class="container app-shell">
+    <aside id="lesson-sidebar" class="sidebar" aria-label="Danh sách bài học">
+      <div class="sidebar-head">
+        <h2>Giáo trình (9 bài)</h2>
+        <span id="total-mastered-badge" class="badge">0/188 từ</span>
+      </div>
+      <div id="lesson-switcher" class="lesson-list"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="lesson-banner">
+        <span id="lesson-badge" class="badge">Bài 1 / 9</span>
+        <div>
+          <h2 id="lesson-title">Bài 1: 你好 (Xin chào)</h2>
+          <p id="lesson-subtitle" class="muted">Pinyin cơ bản, chào hỏi, tên tuổi, quốc tịch &amp; số đếm</p>
+        </div>
+      </div>
+
+      <div id="speech-warning" class="banner-warn hidden" role="status">
+      Trình duyệt của bạn chưa có giọng đọc tiếng Trung (<code>zh-CN</code>). Bạn vẫn có thể học Pinyin, tập viết và làm bài tập bình thường; để nghe phát âm, hãy dùng Chrome/Edge mới nhất hoặc bật gói ngôn ngữ Chinese (Simplified) trên Windows.
+    </div>
+
+    <!-- TAB 1: PINYIN & TONES -->
+    <section id="tab-pinyin" class="tab-panel active">
+      <div class="section-head">
+        <div>
+          <h2>4 Thanh điệu &amp; Biến điệu</h2>
+          <p>Bấm vào từng thẻ để nghe cách lên xuống giọng chuẩn Bắc Kinh.</p>
+        </div>
+      </div>
+
+      <div id="tones-grid" class="grid-4"></div>
+
+      <div id="sandhi-box" class="highlight-card"></div>
+
+      <div class="section-head mt-lg">
+        <div>
+          <h2>Thanh mẫu (Phụ âm đầu) &amp; Vận mẫu (Nguyên âm)</h2>
+          <p>Bấm vào từng âm để nghe âm mẫu và mẹo đặt lưỡi.</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <h3>Thanh mẫu (声母)</h3>
+          <div id="initials-container"></div>
+        </div>
+        <div class="card">
+          <h3>Vận mẫu đơn (单韵母)</h3>
+          <div id="finals-container" class="chip-grid"></div>
+          <div id="phonetic-tip" class="tip-box">Bấm vào một âm bất kỳ để xem mẹo phát âm.</div>
+        </div>
+      </div>
+
+      <div class="section-head mt-lg">
+        <div>
+          <h2>Luyện nghe thanh điệu &amp; Cặp âm dễ nhầm</h2>
+          <p>Dựa trên bài tập <em>PINYIN FUXI</em> và bài luyện âm <em>四是四，十是十</em>.</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <h3>Nghe &amp; chọn đúng thanh điệu</h3>
+          <div class="fuxi-box">
+            <p class="muted">Bấm <strong>Phát âm</strong>, sau đó chọn Pinyin có dấu thanh đúng bạn vừa nghe:</p>
+            <div class="row-gap">
+              <button id="fuxi-play" class="btn primary" type="button">🔊 Phát âm câu hỏi</button>
+              <button id="fuxi-next" class="btn ghost" type="button">Câu khác ↻</button>
+            </div>
+            <div id="fuxi-options" class="fuxi-options"></div>
+            <div id="fuxi-feedback" class="feedback"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Luyện cặp âm dễ nhầm: s / sh</h3>
+          <div id="tongue-twister-list" class="twister-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY FLASHCARDS -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="vocab-toolbar">
+        <div class="filter-group" id="vocab-filters">
+          <button class="chip active" data-cat="all" type="button">Tất cả</button>
+          <button class="chip" data-cat="pronouns" type="button">Đại từ &amp; Xưng hô</button>
+          <button class="chip" data-cat="greetings" type="button">Chào hỏi &amp; Cảm ơn</button>
+          <button class="chip" data-cat="nationality" type="button">Quốc tịch</button>
+          <button class="chip" data-cat="numbers" type="button">Số &amp; SĐT</button>
+          <button class="chip" data-cat="review" type="button">Cần ôn lại</button>
+        </div>
+
+        <label class="toggle-label">
+          <input type="checkbox" id="toggle-pinyin" checked />
+          <span>Hiện Pinyin</span>
+        </label>
+      </div>
+
+      <div class="flashcard-stage">
+        <button id="fc-prev" class="nav-arrow" type="button" aria-label="Từ trước">‹</button>
+
+        <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Bấm để lật thẻ">
+          <div class="flashcard-top">
+            <span id="fc-category" class="badge">Đại từ</span>
+            <span id="fc-index" class="muted">1 / 47</span>
+          </div>
+
+          <div class="flashcard-body">
+            <div id="fc-hanzi" class="hanzi-xl">我</div>
+            <div id="fc-pinyin" class="pinyin-lg">wǒ</div>
+            <div id="fc-meaning" class="meaning-lg hidden">Tôi, mình</div>
+            <div id="fc-example" class="example-box hidden">
+              <div id="fc-ex-hanzi" class="hanzi-sm">我叫阿明。</div>
+              <div id="fc-ex-pinyin" class="pinyin-sm">Wǒ jiào Ā Míng.</div>
+              <div id="fc-ex-meaning" class="muted">Tôi tên là A Minh.</div>
+            </div>
+          </div>
+
+          <div class="flashcard-hint muted">Bấm vào thẻ để xem nghĩa &amp; ví dụ</div>
+        </div>
+
+        <button id="fc-next" class="nav-arrow" type="button" aria-label="Từ tiếp theo">›</button>
+      </div>
+
+      <div class="flashcard-actions">
+        <button id="fc-speak" class="btn primary" type="button">🔊 Nghe từ này</button>
+        <button id="fc-speak-ex" class="btn ghost" type="button">🔊 Nghe câu ví dụ</button>
+        <button id="fc-review" class="btn warn-outline" type="button">🔖 Đánh dấu cần ôn</button>
+        <button id="fc-master" class="btn success" type="button">✓ Đã thuộc</button>
+      </div>
+
+      <div class="card mt-lg">
+        <h3>Danh sách từ vựng trong mục này</h3>
+        <div id="vocab-list" class="vocab-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STROKE ORDER WRITING -->
+    <section id="tab-writing" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Tập viết chữ Hán (Thứ tự nét)</h2>
+          <p>Chọn một chữ bên dưới để xem hướng dẫn nét viết động và tự tô theo.</p>
+        </div>
+      </div>
+
+      <div id="stroke-char-list" class="char-selector"></div>
+
+      <div class="writing-workspace card">
+        <div class="writer-stage">
+          <div id="hanzi-writer-target" class="writer-box"></div>
+          <div class="writer-controls">
+            <button id="writer-animate" class="btn primary" type="button">▶ Xem nét viết</button>
+            <button id="writer-quiz" class="btn success" type="button">✍ Tự tô theo nét</button>
+            <button id="writer-speak" class="btn ghost" type="button">🔊 Nghe phát âm</button>
+          </div>
+          <p id="writer-status" class="muted"></p>
+        </div>
+
+        <div class="writer-info">
+          <div id="writer-hanzi" class="hanzi-xl">你</div>
+          <div id="writer-pinyin" class="pinyin-lg">nǐ</div>
+          <div id="writer-meaning" class="meaning-lg">Bạn</div>
+          <div class="tip-box mt-md">
+            <strong>Mẹo nhớ nhanh cho người mới:</strong>
+            <ul>
+              <li>Viết theo quy tắc: <strong>Ngang trước sổ sau</strong>, <strong>Trái trước phải sau</strong>, <strong>Trên trước dưới sau</strong>.</li>
+              <li>Bấm <em>"Tự tô theo nét"</em> rồi dùng chuột hoặc ngón tay kéo từng nét trên ô vuông.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SENTENCE PATTERNS & BUILDER -->
+    <section id="tab-patterns" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Công cụ ghép câu nhanh</h2>
+          <p id="builder-desc">Thử đổi các thành phần bên dưới để tạo câu hoàn chỉnh và nghe phát âm.</p>
+        </div>
+      </div>
+
+      <div class="card builder-card">
+        <div id="builder-controls" class="builder-controls"></div>
+
+        <div class="builder-output">
+          <div id="b-hanzi" class="hanzi-lg">我是越南人。</div>
+          <div id="b-pinyin" class="pinyin-md">Wǒ shì Yuènán rén.</div>
+          <div id="b-meaning" class="muted">Tôi là người Việt Nam.</div>
+          <button id="b-speak" class="btn primary mt-sm" type="button">🔊 Nghe câu này</button>
+        </div>
+      </div>
+
+      <div class="section-head mt-lg">
+        <div>
+          <h2>Tổng hợp mẫu câu giao tiếp</h2>
+          <p>Bấm vào từng câu ví dụ để nghe phát âm.</p>
+        </div>
+      </div>
+
+      <div id="patterns-list" class="patterns-grid"></div>
+    </section>
+
+    <!-- TAB 5: DIALOGUE & QUIZ -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="split-2">
+        <div class="card">
+          <div class="row-between">
+            <h3 id="dialogue-title">Hội thoại mẫu</h3>
+            <button id="dialogue-play-all" class="btn primary btn-sm" type="button">🔊 Nghe cả đoạn</button>
+          </div>
+          <div id="dialogue-lines" class="dialogue-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h3>Trắc nghiệm nhanh</h3>
+            <span id="quiz-score" class="badge">Điểm: 0 / 0</span>
+          </div>
+
+          <div id="quiz-box" class="quiz-box">
+            <div id="quiz-progress" class="muted">Câu 1 / 7</div>
+            <p id="quiz-prompt" class="quiz-prompt"></p>
+            <button id="quiz-audio" class="btn ghost btn-sm" type="button">🔊 Nghe lại</button>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="feedback"></div>
+            <button id="quiz-next" class="btn primary hidden mt-sm" type="button">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script src="data/lesson1.js?v=7"></script>
+  <script src="data/lessons_b2_b6.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>

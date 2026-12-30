@@ -1,0 +1,8 @@
+# Tài liệu PDF gốc và file nén đóng gói
+*.pdf
+*.zip
+
+# Hệ điều hành & trình soạn thảo
+.DS_Store
+Thumbs.db
+.vscode/
